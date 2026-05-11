@@ -2,7 +2,7 @@ import mongoose, { Schema, model } from "mongoose";
 
 const tuitionsSchema = new Schema({
     student_id: {
-        type: mongoose.Schema.Type.ObjectId,
+        type: mongoose.Schema.Types.ObjectId,
         ref: "Students",
     },
     amount: {

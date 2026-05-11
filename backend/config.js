@@ -3,7 +3,7 @@ dotenv.config();
 
 export const config = {
     db: {
-        URL: process.env.DB_URL
+        URI: process.env.DB_URI
     },
     JWT: {
         SECRET: process.env.JWT_secret_key,

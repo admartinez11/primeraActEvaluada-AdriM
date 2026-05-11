@@ -8,7 +8,7 @@ import { config } from "../../config.js";
 const registerStudentsController = {};
 
 registerStudentsController.registerStudents = async (req, res) => {
-    const { name, lastName, email, password, birthdate, speciality_id, carnet, phone } = req.body;
+    const { name, lastName, email, password, birthdate, speciality_id, carnet, phone, isVerified, loginAttempts, timeOut } = req.body;
 
     try{
         const existingStudent = await studentsModel.findOne({ email });
@@ -28,8 +28,12 @@ registerStudentsController.registerStudents = async (req, res) => {
                 password: passwordHashed, 
                 birthdate, 
                 speciality_id, 
-                carnet, 
-                phone 
+                carnet,
+                phone,
+                isVerified,
+                loginAttempts,
+                timeOut,
+                randomNumber
             },
             config.JWT.SECRET,
             { expiresIn: "15min" }
@@ -85,7 +89,8 @@ registerStudentsController.verifyCode = async (req, res) => {
             phone,
             isVerified,
             loginAttempts,
-            timeOut
+            timeOut,
+            randomNumber: storedCode
         }= decoded;
 
         if(verificationCodeRequest !== storedCode ){

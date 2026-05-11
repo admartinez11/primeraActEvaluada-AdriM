@@ -5,7 +5,7 @@ const subjectsSchema = new Schema({
         type: String,
     },
     teacher_id: {
-        type: mongoose.Schema.Type.ObjectId,
+        type: mongoose.Schema.Types.ObjectId,
         ref: "Teachers",
     },
     isAvailable: {

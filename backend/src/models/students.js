@@ -17,7 +17,7 @@ const studentsSchema = new Schema({
         type: Date,
     },
     speciality_id: {
-        type: mongoose.Schema.Type.ObjectId,
+        type: mongoose.Schema.Types.ObjectId,
         ref: "Specialties",
     },
     carnet: {
